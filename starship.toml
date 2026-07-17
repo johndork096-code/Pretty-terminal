@@ -1,0 +1,132 @@
+# ~/.config/starship.toml
+# "Movie Hacker Terminal" prompt — restrained palette (cyan / purple / green / red),
+# only shows information that's actually useful for SSH + Linux/security work.
+
+palette = "hacker"
+
+[palettes.hacker]
+purple = "#af5fff"
+cyan   = "#00d7ff"
+green  = "#00ff9f"
+red    = "#ff5f5f"
+gray   = "#8b949e"
+
+# ----------------------------------------------------------------------------
+# Overall prompt layout:
+#   user@host  ~/path (git-branch git-status)  [jobs] [memory] [duration] [time]
+#   ❯
+# ----------------------------------------------------------------------------
+format = """
+[ ](fg:purple)$username[ ](fg:purple)\
+[](fg:purple bg:cyan)$hostname[ ](fg:cyan)\
+[](fg:cyan)$directory\
+$git_branch$git_status\
+$cmd_duration$jobs$memory_usage$time
+$character"""
+
+# --- Who you are ---
+[username]
+show_always = true
+style_user = "bg:purple fg:#101418 bold"
+style_root = "bg:red fg:#101418 bold"
+format = "[$user]($style)"
+
+# --- Where you are connected (only shows over SSH, hidden on local shells) ---
+[hostname]
+ssh_only = true
+style = "bg:cyan fg:#101418 bold"
+format = "[ 󰒉 $hostname]($style)"
+
+# --- Current directory ---
+[directory]
+style = "fg:cyan bold"
+format = "[ 󰉋 $path]($style) "
+truncation_length = 3
+truncate_to_repo = true
+truncation_symbol = "…/"
+
+# --- Git integration ---
+[git_branch]
+style = "fg:green bold"
+format = "[ 󰘬 $branch]($style)"
+
+[git_status]
+style = "fg:red bold"
+format = "([ $all_status$ahead_behind]($style))"
+conflicted = "󰞇 "
+ahead = "⇡${count}"
+behind = "⇣${count}"
+diverged = "⇕⇡${ahead_count}⇣${behind_count}"
+untracked = "?${count} "
+stashed = "*${count} "
+modified = "!${count} "
+staged = "+${count} "
+renamed = "»${count} "
+deleted = "✘${count} "
+
+# --- How long the last command took (useful for scans/builds) ---
+[cmd_duration]
+min_time = 2000
+style = "fg:gray"
+format = "[ 󱦟 $duration]($style)"
+
+# --- Background/suspended jobs ---
+[jobs]
+style = "fg:cyan bold"
+symbol = "󰜎 "
+number_threshold = 1
+format = "[ $symbol$number]($style)"
+
+# --- RAM usage — only shows up when it's actually high (>70%) ---
+[memory_usage]
+disabled = false
+threshold = 70
+style = "fg:red bold"
+format = "[ 󰍛 $ram_pct]($style)"
+
+# --- Clock ---
+[time]
+disabled = false
+time_format = "%H:%M"
+style = "fg:gray"
+format = "[ 󰥔 $time]($style)"
+
+# --- The actual prompt character, colored by last exit status ---
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
+vimcmd_symbol = "[❮](bold green)"
+
+# ----------------------------------------------------------------------------
+# Everything below is explicitly disabled so language/cloud-tool modules
+# never sneak into the prompt and turn it into confetti. Enable any of
+# these back if you actually work in that stack day to day.
+# ----------------------------------------------------------------------------
+[nodejs]
+disabled = true
+[python]
+disabled = true
+[rust]
+disabled = true
+[golang]
+disabled = true
+[php]
+disabled = true
+[java]
+disabled = true
+[docker_context]
+disabled = true
+[kubernetes]
+disabled = true
+[aws]
+disabled = true
+[gcloud]
+disabled = true
+[azure]
+disabled = true
+[package]
+disabled = true
+[battery]
+disabled = true
+[shlvl]
+disabled = true

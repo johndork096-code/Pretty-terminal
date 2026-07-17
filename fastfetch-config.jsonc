@@ -1,0 +1,43 @@
+// ~/.config/fastfetch/config.jsonc
+//
+// Runs once when you log in over SSH (wired up in bashrc-block.sh).
+// Shows only the fields that matter day to day: OS, board, kernel, uptime,
+// packages, shell, CPU, memory, disk, and local IP. Logo auto-detects
+// Raspberry Pi OS and draws its ASCII art — no giant image files, no lag.
+{
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+
+    "logo": {
+        "type": "auto",
+        "padding": {
+            "top": 1,
+            "right": 2
+        }
+    },
+
+    "display": {
+        "separator": "  ",
+        "color": {
+            "keys": "cyan",
+            "title": "magenta"
+        }
+    },
+
+    "modules": [
+        "title",
+        "separator",
+        { "type": "os",       "key": " OS" },
+        { "type": "host",     "key": " Board" },
+        { "type": "kernel",   "key": " Kernel" },
+        { "type": "uptime",   "key": " Uptime" },
+        { "type": "packages", "key": " Packages" },
+        { "type": "shell",    "key": " Shell" },
+        "break",
+        { "type": "cpu",      "key": " CPU" },
+        { "type": "memory",   "key": " Memory" },
+        { "type": "disk",     "key": " Disk" },
+        { "type": "localip",  "key": " IP", "showIpv4": true },
+        "break",
+        { "type": "colors", "symbol": "circle" }
+    ]
+}
